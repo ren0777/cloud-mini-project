@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: diabetes-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: diabetes-api }
+  template:
+    metadata:
+      labels: { app: diabetes-api }
+    spec:
+      containers:
+        - name: api
+          image: ml-serve:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          volumeMounts:
+            - name: model-store
+              mountPath: /models
+      volumes:
+        - name: model-store
+          persistentVolumeClaim:
+            claimName: model-pvc

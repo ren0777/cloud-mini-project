@@ -1,0 +1,28 @@
+cloud-ml-pipeline/
+│
+├── data/                          # Dataset folder
+│   └── diabetes.csv
+│
+├── src/                           # Source code (Python scripts)
+│   ├── train.py                   # Model training script
+│   ├── predict.py                 # API serving script (FastAPI/Flask)
+│   └── utils.py                   # Helper functions
+│
+├── models/                        # Saved models (from PVC mount)
+│   └── model.pkl
+│
+├── docker/                        # Dockerfiles
+│   ├── Dockerfile.train           # Image for training job
+│   └── Dockerfile.serve           # Image for API service
+│
+├── k8s/                           # Kubernetes manifests
+│   ├── model-pvc.yaml             # Persistent Volume Claim (storage)
+│   ├── train-job.yaml             # Training job definition
+│   ├── serve-deployment.yaml      # API Deployment
+│   └── serve-service.yaml         # API Service (NodePort)
+│ 
+|                 
+│
+├── requirements.txt               # Python dependencies
+├── README.md                      # Project documentation
+└── presentation.pptx              # College presentation slides

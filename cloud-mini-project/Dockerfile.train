@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+# copy code + data inside image for simplicity
+COPY src/ ./src/
+COPY data/ ./data/
+ENV DATA_PATH=/app/data/diabetes.csv
+ENV MODEL_DIR=/models
+CMD ["python", "src/train.py"]

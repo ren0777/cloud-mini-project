@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: train-model
+spec:
+  template:
+    spec:
+      containers:
+        - name: trainer
+          image: ml-train:latest
+          imagePullPolicy: Never  # local image
+          volumeMounts:
+            - name: model-store
+              mountPath: /models
+      restartPolicy: Never
+      volumes:
+        - name: model-store
+          persistentVolumeClaim:
+            claimName: model-pvc
